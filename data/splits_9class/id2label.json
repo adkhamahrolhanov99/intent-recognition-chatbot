@@ -1,0 +1,11 @@
+{
+  "0": "complaint",
+  "1": "technical_issue",
+  "2": "inquiry",
+  "3": "feedback",
+  "4": "escalation",
+  "5": "refund_request",
+  "6": "cancellation",
+  "7": "tracking",
+  "8": "other"
+}

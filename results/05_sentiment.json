@@ -1,0 +1,88 @@
+{
+  "step": "05_sentiment_analysis",
+  "run_at": "2026-08-31T10:16:10+00:00",
+  "n": 398,
+  "thresholds": {
+    "positive": 0.05,
+    "negative": -0.05
+  },
+  "per_intent": {
+    "complaint": {
+      "n": 126,
+      "negative_pct": 56.3,
+      "neutral_pct": 19.0,
+      "positive_pct": 24.6,
+      "mean_compound": -0.141
+    },
+    "escalation": {
+      "n": 10,
+      "negative_pct": 40.0,
+      "neutral_pct": 10.0,
+      "positive_pct": 50.0,
+      "mean_compound": -0.022
+    },
+    "technical_issue": {
+      "n": 82,
+      "negative_pct": 45.1,
+      "neutral_pct": 26.8,
+      "positive_pct": 28.0,
+      "mean_compound": -0.073
+    },
+    "tracking": {
+      "n": 12,
+      "negative_pct": 41.7,
+      "neutral_pct": 33.3,
+      "positive_pct": 25.0,
+      "mean_compound": -0.172
+    },
+    "refund_request": {
+      "n": 14,
+      "negative_pct": 57.1,
+      "neutral_pct": 14.3,
+      "positive_pct": 28.6,
+      "mean_compound": -0.057
+    },
+    "cancellation": {
+      "n": 1,
+      "negative_pct": 0.0,
+      "neutral_pct": 100.0,
+      "positive_pct": 0.0,
+      "mean_compound": 0.0
+    },
+    "inquiry": {
+      "n": 42,
+      "negative_pct": 23.8,
+      "neutral_pct": 35.7,
+      "positive_pct": 40.5,
+      "mean_compound": 0.12
+    },
+    "feedback": {
+      "n": 37,
+      "negative_pct": 2.7,
+      "neutral_pct": 10.8,
+      "positive_pct": 86.5,
+      "mean_compound": 0.576
+    },
+    "other": {
+      "n": 74,
+      "negative_pct": 13.5,
+      "neutral_pct": 32.4,
+      "positive_pct": 54.1,
+      "mean_compound": 0.209
+    }
+  },
+  "directional_agreement": 0.7647,
+  "n_valence_bearing": 255,
+  "ordering": [
+    "tracking",
+    "complaint",
+    "technical_issue",
+    "refund_request",
+    "escalation",
+    "cancellation",
+    "inquiry",
+    "other",
+    "feedback"
+  ],
+  "note": "Intent labels are used as a proxy for expected valence; the gold set carries no sentiment annotations. This shows VADER orders the intent classes by valence as expected, not that it classifies sentiment correctly against sentiment ground truth."
+}

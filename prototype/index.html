@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRM Chatbot — Thesis Evaluation</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #f0f4f8;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+  .header {
+    text-align: center;
+    margin-bottom: 20px;
+    max-width: 700px;
+  }
+  .header h1 { color: #005551; font-size: 22px; margin-bottom: 6px; }
+  .header p  { color: #555; font-size: 14px; line-height: 1.5; }
+  .info-box {
+    background: #e8f4f3;
+    border-left: 4px solid #005551;
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #334;
+    max-width: 700px;
+    width: 100%;
+    margin-bottom: 16px;
+  }
+  .chat-container {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+    width: 100%;
+    max-width: 700px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .chat-header {
+    background: #005551;
+    color: white;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .avatar {
+    width: 38px; height: 38px;
+    background: #00b0f0;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .chat-header .name   { font-weight: 600; font-size: 16px; }
+  .chat-header .status { font-size: 12px; opacity: 0.8; }
+  .messages {
+    flex: 1;
+    min-height: 380px;
+    max-height: 480px;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .msg { display: flex; gap: 10px; align-items: flex-end; }
+  .msg.user { flex-direction: row-reverse; }
+  .bubble {
+    max-width: 75%;
+    padding: 12px 16px;
+    border-radius: 18px;
+    font-size: 14.5px;
+    line-height: 1.5;
+    word-wrap: break-word;
+  }
+  .msg.bot  .bubble { background: #f0f4f8; color: #222; border-bottom-left-radius: 4px; }
+  .msg.user .bubble { background: #005551; color: white;  border-bottom-right-radius: 4px; }
+  .msg-meta {
+    font-size: 11px;
+    color: #999;
+    margin-top: 4px;
+    padding-left: 4px;
+  }
+  .msg-avatar {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; flex-shrink: 0;
+  }
+  .msg.bot  .msg-avatar { background: #e0edec; }
+  .msg.user .msg-avatar { background: #004440; color: white; }
+
+  /* Intent badge */
+  .intent-badge {
+    display: inline-block;
+    background: #e8f4f3;
+    color: #005551;
+    border: 1px solid #c8e6e4;
+    border-radius: 12px;
+    padding: 2px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 6px;
+    letter-spacing: 0.3px;
+  }
+
+  /* Classifier timing, shown before the reply text streams in */
+  .lat { color: #007a73; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  /* Blinking caret while the reply is still being generated */
+  .msg.bot .bubble:empty::after,
+  .msg.bot .bubble.streaming::after {
+    content: '▌';
+    color: #9ab;
+    animation: blink 1s steps(2, start) infinite;
+  }
+  @keyframes blink { to { visibility: hidden; } }
+
+  /* Rating widget */
+  .rating-card {
+    background: #f8fffe;
+    border: 1px solid #c8e6e4;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-top: 4px;
+    font-size: 13px;
+    color: #334;
+  }
+  .rating-card .label { font-weight: 600; margin-bottom: 8px; color: #005551; }
+
+  /* Stars */
+  .stars-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .stars-row span.lbl { font-weight: 500; min-width: 100px; }
+  .stars { display: flex; gap: 4px; }
+  .star {
+    font-size: 22px; cursor: pointer; transition: transform 0.1s;
+    color: #ccc; user-select: none;
+  }
+  .star:hover, .star.active { color: #f5a623; transform: scale(1.15); }
+
+  /* Yes/No rows */
+  .yn-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .yn-row span.lbl { font-weight: 500; flex: 1; }
+  .btn-yn {
+    padding: 5px 14px; border-radius: 20px; border: 1.5px solid #005551;
+    background: white; color: #005551; cursor: pointer; font-size: 13px;
+    transition: all 0.15s;
+  }
+  .btn-yn.selected { background: #005551; color: white; }
+
+  .btn-submit {
+    background: #005551; color: white;
+    border: none; border-radius: 8px;
+    padding: 8px 20px; cursor: pointer; font-size: 13px;
+    transition: background 0.15s;
+    margin-top: 4px;
+  }
+  .btn-submit:hover { background: #004440; }
+  .btn-submit:disabled { background: #aaa; cursor: default; }
+  .thanks { color: #005551; font-weight: 600; }
+
+  /* Input bar */
+  .input-bar {
+    display: flex;
+    gap: 10px;
+    padding: 16px 20px;
+    border-top: 1px solid #eee;
+    background: #fafafa;
+  }
+  #user-input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 1.5px solid #ddd;
+    border-radius: 24px;
+    font-size: 14.5px;
+    outline: none;
+    transition: border 0.2s;
+  }
+  #user-input:focus { border-color: #005551; }
+  #send-btn {
+    background: #005551; color: white;
+    border: none; border-radius: 50%;
+    width: 46px; height: 46px;
+    cursor: pointer; font-size: 20px;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.15s;
+    flex-shrink: 0;
+  }
+  #send-btn:hover { background: #004440; }
+  #send-btn:disabled { background: #aaa; cursor: default; }
+
+  .typing { color: #999; font-size: 13px; font-style: italic; }
+  .examples {
+    margin-top: 14px;
+    max-width: 700px;
+    width: 100%;
+  }
+  .examples-title { font-size: 12px; color: #888; margin-bottom: 8px; text-align: center; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .example-chip {
+    background: white;
+    border: 1.5px solid #c8e6e4;
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 13px;
+    color: #005551;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .example-chip:hover { background: #005551; color: white; }
+  .footer { margin-top: 16px; font-size: 12px; color: #aaa; text-align: center; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>CRM Chatbot Evaluation</h1>
+  <p>Powered by DistilBERT intent classification (8 classes) and VADER sentiment analysis.<br>
+     Type a customer service message and rate the bot's response.</p>
+</div>
+
+<div class="info-box">
+  📋 <strong>Evaluator instructions:</strong> Have a short conversation (3–5 messages) and
+  rate each response on <strong>relevance (1–5)</strong>, whether the <strong>tone</strong> matched
+  your message, and whether the response felt <strong>empathetic</strong>.
+  Your feedback is anonymous and used only for thesis research.
+</div>
+
+<div class="chat-container">
+  <div class="chat-header">
+    <div class="avatar">🤖</div>
+    <div>
+      <div class="name">CRM Assistant</div>
+      <div class="status">● Online — AI-powered support</div>
+    </div>
+  </div>
+
+  <div class="messages" id="messages">
+    <div class="msg bot">
+      <div class="msg-avatar">🤖</div>
+      <div>
+        <div class="bubble">
+          Hello! 👋 I'm a CRM chatbot powered by DistilBERT and VADER sentiment analysis.
+          How can I help you today?
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="input-bar">
+    <input type="text" id="user-input"
+           placeholder="Type a message, e.g. 'I haven't received my order yet'"
+           autocomplete="off" />
+    <button id="send-btn" onclick="sendMessage()">➤</button>
+  </div>
+</div>
+
+<div class="examples">
+  <div class="examples-title">💬 Try one of these example messages:</div>
+  <div class="chips">
+    <div class="example-chip" onclick="fillExample(this)">Hello!</div>
+    <div class="example-chip" onclick="fillExample(this)">Where is my order? It's been 2 weeks</div>
+    <div class="example-chip" onclick="fillExample(this)">I want to cancel my subscription</div>
+    <div class="example-chip" onclick="fillExample(this)">I need a refund for my last order</div>
+    <div class="example-chip" onclick="fillExample(this)">The app keeps crashing on my phone</div>
+    <div class="example-chip" onclick="fillExample(this)">I'm really unhappy with your service!</div>
+    <div class="example-chip" onclick="fillExample(this)">Great service, thank you!</div>
+    <div class="example-chip" onclick="fillExample(this)">How do I update my account details?</div>
+  </div>
+</div>
+
+<div class="footer">RTU FCSITE — Bachelor Thesis Evaluation · Adkhamjon Ahrolhanov · 2026</div>
+
+<script>
+const SESSION_ID = crypto.randomUUID();
+const pendingRating = {};  // { convId: { relevance, toneOk, empathyOk } }
+
+function fillExample(el) {
+  document.getElementById('user-input').value = el.textContent;
+  document.getElementById('user-input').focus();
+}
+
+function scrollToBottom() {
+  const m = document.getElementById('messages');
+  m.scrollTop = m.scrollHeight;
+}
+
+function escHtml(t) {
+  return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+          .replace(/\n/g,'<br>');
+}
+
+function formatIntent(intent) {
+  const map = {
+    inquiry:         'General Inquiry',
+    complaint:       'Complaint',
+    escalation:      'Escalation',
+    cancellation:    'Cancellation',
+    refund_request:  'Refund Request',
+    tracking:        'Order Tracking',
+    technical_issue: 'Technical Issue',
+    feedback:        'Feedback',
+  };
+  return map[intent] || intent;
+}
+
+function appendMessage(role, text, meta) {
+  const msgs = document.getElementById('messages');
+  const div  = document.createElement('div');
+  div.className = 'msg ' + role;
+  let inner = `<div class="msg-avatar">${role === 'bot' ? '🤖' : '👤'}</div>
+               <div>
+                 <div class="bubble">${escHtml(text)}</div>`;
+  if (meta && role === 'bot') {
+    const sentIcon = meta.sentiment === 'positive' ? '😊' : meta.sentiment === 'negative' ? '😞' : '😐';
+    inner += `<div class="msg-meta">
+                <span class="intent-badge">🎯 ${formatIntent(meta.intent)}</span>
+                &nbsp;${sentIcon} ${meta.sentiment} &nbsp;·&nbsp; ${meta.confidence_pct}% confidence
+              </div>`;
+  }
+  inner += '</div>';
+  div.innerHTML = inner;
+  msgs.appendChild(div);
+  scrollToBottom();
+}
+
+function appendRatingWidget(convId) {
+  const msgs = document.getElementById('messages');
+  pendingRating[convId] = { relevance: null, toneOk: null, empathyOk: null };
+
+  const div = document.createElement('div');
+  div.id        = 'rating-' + convId;
+  div.className = 'rating-card';
+  div.innerHTML = `
+    <div class="label">📊 Please rate this response</div>
+
+    <div class="stars-row">
+      <span class="lbl">Relevance:</span>
+      <div class="stars" id="stars-${convId}">
+        ${[1,2,3,4,5].map(n =>
+          `<span class="star" data-val="${n}" onclick="selectStar(${convId},${n})">★</span>`
+        ).join('')}
+      </div>
+    </div>
+
+    <div class="yn-row">
+      <span class="lbl">Was the tone appropriate?</span>
+      <button class="btn-yn" id="tone-yes-${convId}" onclick="selectTone(${convId},true)">👍 Yes</button>
+      <button class="btn-yn" id="tone-no-${convId}"  onclick="selectTone(${convId},false)">👎 No</button>
+    </div>
+
+    <div class="yn-row">
+      <span class="lbl">Did the response feel empathetic?</span>
+      <button class="btn-yn" id="emp-yes-${convId}" onclick="selectEmpathy(${convId},true)">👍 Yes</button>
+      <button class="btn-yn" id="emp-no-${convId}"  onclick="selectEmpathy(${convId},false)">👎 No</button>
+    </div>
+
+    <button class="btn-submit" id="submit-${convId}"
+            onclick="submitRating(${convId})" disabled>
+      Submit Rating
+    </button>`;
+  msgs.appendChild(div);
+  scrollToBottom();
+}
+
+function selectStar(convId, val) {
+  pendingRating[convId].relevance = val;
+  document.querySelectorAll(`#stars-${convId} .star`).forEach(s => {
+    s.classList.toggle('active', parseInt(s.dataset.val) <= val);
+  });
+  checkEnableSubmit(convId);
+}
+
+function selectTone(convId, val) {
+  pendingRating[convId].toneOk = val;
+  document.getElementById('tone-yes-' + convId).classList.toggle('selected',  val);
+  document.getElementById('tone-no-'  + convId).classList.toggle('selected', !val);
+  checkEnableSubmit(convId);
+}
+
+function selectEmpathy(convId, val) {
+  pendingRating[convId].empathyOk = val;
+  document.getElementById('emp-yes-' + convId).classList.toggle('selected',  val);
+  document.getElementById('emp-no-'  + convId).classList.toggle('selected', !val);
+  checkEnableSubmit(convId);
+}
+
+function checkEnableSubmit(convId) {
+  const r   = pendingRating[convId];
+  const btn = document.getElementById('submit-' + convId);
+  if (btn) btn.disabled = !(r.relevance && r.toneOk !== null && r.empathyOk !== null);
+}
+
+async function submitRating(convId) {
+  const btn = document.getElementById('submit-' + convId);
+  btn.disabled = true;
+  btn.textContent = 'Submitting…';
+  const r = pendingRating[convId];
+  try {
+    await fetch('/rate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        conversation_id: convId,
+        relevance:   r.relevance,
+        tone_ok:     r.toneOk,
+        empathy_ok:  r.empathyOk,
+      })
+    });
+    document.getElementById('rating-' + convId).innerHTML =
+      '<span class="thanks">✅ Thank you for your feedback!</span>';
+  } catch(e) {
+    btn.textContent = 'Error — retry';
+    btn.disabled = false;
+  }
+}
+
+// Creates an empty bot message and returns handles for filling it in as the
+// stream arrives. The metadata row is rendered the moment the classifier
+// reports, so the intent, sentiment and millisecond timing are on screen
+// before the first word of the generated reply.
+function beginBotMessage(meta) {
+  const msgs = document.getElementById('messages');
+  const div  = document.createElement('div');
+  div.className = 'msg bot';
+  const sentIcon = meta.sentiment === 'positive' ? '😊'
+                 : meta.sentiment === 'negative' ? '😞' : '😐';
+  div.innerHTML = `<div class="msg-avatar">🤖</div>
+    <div>
+      <div class="msg-meta">
+        <span class="intent-badge">🎯 ${formatIntent(meta.intent)}</span>
+        &nbsp;${sentIcon} ${meta.sentiment}
+        &nbsp;·&nbsp; ${Math.round(meta.confidence * 100)}% confidence
+        &nbsp;·&nbsp; <span class="lat">⚡ ${meta.classifier_ms.toFixed(1)} ms</span>
+      </div>
+      <div class="bubble"></div>
+    </div>`;
+  msgs.appendChild(div);
+  scrollToBottom();
+  const bubble = div.querySelector('.bubble');
+  return {
+    append(t) { bubble.textContent += t; scrollToBottom(); },
+    reset()   { bubble.textContent = ''; },
+    text()    { return bubble.textContent; },
+  };
+}
+
+async function sendMessage() {
+  const input = document.getElementById('user-input');
+  const btn   = document.getElementById('send-btn');
+  const text  = input.value.trim();
+  if (!text) return;
+
+  input.value = '';
+  btn.disabled = true;
+  appendMessage('user', text);
+
+  // Typing indicator — replaced by the real message as soon as meta arrives
+  const msgs   = document.getElementById('messages');
+  const typing = document.createElement('div');
+  typing.className = 'msg bot';
+  typing.innerHTML = '<div class="msg-avatar">🤖</div><div><div class="bubble typing">Thinking…</div></div>';
+  msgs.appendChild(typing);
+  scrollToBottom();
+
+  let typingShown = true;
+  const clearTyping = () => {
+    if (typingShown) { msgs.removeChild(typing); typingShown = false; }
+  };
+
+  try {
+    const res = await fetch('/chat/stream', {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify({ message: text, session_id: SESSION_ID })
+    });
+    if (!res.ok || !res.body) throw new Error('stream unavailable');
+
+    const reader  = res.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = '', handle = null;
+
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+
+      // SSE frames are separated by a blank line
+      const frames = buffer.split('\n\n');
+      buffer = frames.pop();
+
+      for (const frame of frames) {
+        const evLine   = frame.split('\n').find(l => l.startsWith('event: '));
+        const dataLine = frame.split('\n').find(l => l.startsWith('data: '));
+        if (!evLine || !dataLine) continue;
+        const ev   = evLine.slice(7).trim();
+        const data = JSON.parse(dataLine.slice(6));
+
+        if (ev === 'meta') {
+          clearTyping();
+          handle = beginBotMessage(data);
+        } else if (ev === 'token' && handle) {
+          handle.append(data.text);
+        } else if (ev === 'reset' && handle) {
+          handle.reset();
+        } else if (ev === 'done') {
+          appendRatingWidget(data.conversation_id);
+        }
+      }
+    }
+    clearTyping();
+  } catch(e) {
+    // Fall back to the non-streaming endpoint
+    try {
+      const res  = await fetch('/chat', {
+        method:  'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body:    JSON.stringify({ message: text, session_id: SESSION_ID })
+      });
+      const data = await res.json();
+      clearTyping();
+      appendMessage('bot', data.reply, {
+        intent:          data.intent,
+        sentiment:       data.sentiment,
+        confidence_pct:  Math.round(data.confidence * 100),
+      });
+      appendRatingWidget(data.conversation_id);
+    } catch(e2) {
+      clearTyping();
+      appendMessage('bot', 'Sorry, something went wrong. Please try again.');
+    }
+  }
+  btn.disabled = false;
+  input.focus();
+}
+
+document.getElementById('user-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+});
+</script>
+</body>
+</html>

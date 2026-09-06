@@ -1,0 +1,513 @@
+{
+  "step": "02_evaluate_gold",
+  "run_at": "2026-08-31T08:56:31+00:00",
+  "dataset": "Customer Support on Twitter \u2014 hand-annotated gold test set",
+  "n_test": 398,
+  "n_unsure_dropped": 2,
+  "n_other": 74,
+  "intent_classes": [
+    "complaint",
+    "technical_issue",
+    "inquiry",
+    "feedback",
+    "escalation",
+    "refund_request",
+    "cancellation",
+    "tracking",
+    "other"
+  ],
+  "models": {
+    "rule_based": {
+      "accuracy": 0.2663316582914573,
+      "macro_f1": 0.18923885481901315,
+      "per_class": {
+        "complaint": {
+          "precision": 0.8,
+          "recall": 0.09523809523809523,
+          "f1-score": 0.1702127659574468,
+          "support": 126.0
+        },
+        "technical_issue": {
+          "precision": 0.85,
+          "recall": 0.2073170731707317,
+          "f1-score": 0.3333333333333333,
+          "support": 82.0
+        },
+        "inquiry": {
+          "precision": 0.22727272727272727,
+          "recall": 0.23809523809523808,
+          "f1-score": 0.23255813953488372,
+          "support": 42.0
+        },
+        "feedback": {
+          "precision": 0.3333333333333333,
+          "recall": 0.16216216216216217,
+          "f1-score": 0.2181818181818182,
+          "support": 37.0
+        },
+        "escalation": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 10.0
+        },
+        "refund_request": {
+          "precision": 0.5,
+          "recall": 0.21428571428571427,
+          "f1-score": 0.3,
+          "support": 14.0
+        },
+        "cancellation": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 1.0
+        },
+        "tracking": {
+          "precision": 0.25,
+          "recall": 0.08333333333333333,
+          "f1-score": 0.125,
+          "support": 12.0
+        },
+        "other": {
+          "precision": 0.20503597122302158,
+          "recall": 0.7702702702702703,
+          "f1-score": 0.32386363636363635,
+          "support": 74.0
+        }
+      }
+    },
+    "distilbert": {
+      "accuracy": 0.29396984924623115,
+      "macro_f1": 0.24911501871877212,
+      "per_class": {
+        "complaint": {
+          "precision": 0.8,
+          "recall": 0.09523809523809523,
+          "f1-score": 0.1702127659574468,
+          "support": 126.0
+        },
+        "technical_issue": {
+          "precision": 0.88,
+          "recall": 0.2682926829268293,
+          "f1-score": 0.411214953271028,
+          "support": 82.0
+        },
+        "inquiry": {
+          "precision": 0.21153846153846154,
+          "recall": 0.2619047619047619,
+          "f1-score": 0.2340425531914894,
+          "support": 42.0
+        },
+        "feedback": {
+          "precision": 0.375,
+          "recall": 0.24324324324324326,
+          "f1-score": 0.2950819672131148,
+          "support": 37.0
+        },
+        "escalation": {
+          "precision": 0.2857142857142857,
+          "recall": 0.2,
+          "f1-score": 0.23529411764705882,
+          "support": 10.0
+        },
+        "refund_request": {
+          "precision": 0.375,
+          "recall": 0.21428571428571427,
+          "f1-score": 0.2727272727272727,
+          "support": 14.0
+        },
+        "cancellation": {
+          "precision": 0.08333333333333333,
+          "recall": 1.0,
+          "f1-score": 0.15384615384615385,
+          "support": 1.0
+        },
+        "tracking": {
+          "precision": 0.25,
+          "recall": 0.08333333333333333,
+          "f1-score": 0.125,
+          "support": 12.0
+        },
+        "other": {
+          "precision": 0.22310756972111553,
+          "recall": 0.7567567567567568,
+          "f1-score": 0.3446153846153846,
+          "support": 74.0
+        }
+      },
+      "seconds": 3.0
+    },
+    "bert_base": {
+      "accuracy": 0.2864321608040201,
+      "macro_f1": 0.2320060013184306,
+      "per_class": {
+        "complaint": {
+          "precision": 0.8125,
+          "recall": 0.10317460317460317,
+          "f1-score": 0.18309859154929578,
+          "support": 126.0
+        },
+        "technical_issue": {
+          "precision": 0.88,
+          "recall": 0.2682926829268293,
+          "f1-score": 0.411214953271028,
+          "support": 82.0
+        },
+        "inquiry": {
+          "precision": 0.20833333333333334,
+          "recall": 0.23809523809523808,
+          "f1-score": 0.22222222222222224,
+          "support": 42.0
+        },
+        "feedback": {
+          "precision": 0.3181818181818182,
+          "recall": 0.1891891891891892,
+          "f1-score": 0.23728813559322035,
+          "support": 37.0
+        },
+        "escalation": {
+          "precision": 0.2,
+          "recall": 0.1,
+          "f1-score": 0.13333333333333333,
+          "support": 10.0
+        },
+        "refund_request": {
+          "precision": 0.42857142857142855,
+          "recall": 0.21428571428571427,
+          "f1-score": 0.2857142857142857,
+          "support": 14.0
+        },
+        "cancellation": {
+          "precision": 0.08333333333333333,
+          "recall": 1.0,
+          "f1-score": 0.15384615384615385,
+          "support": 1.0
+        },
+        "tracking": {
+          "precision": 0.25,
+          "recall": 0.08333333333333333,
+          "f1-score": 0.125,
+          "support": 12.0
+        },
+        "other": {
+          "precision": 0.21621621621621623,
+          "recall": 0.7567567567567568,
+          "f1-score": 0.33633633633633636,
+          "support": 74.0
+        }
+      },
+      "seconds": 4.1
+    }
+  },
+  "agreement_with_weak_labeller": {
+    "distilbert": 0.95,
+    "bert_base": 0.9583
+  },
+  "confusion_matrices": {
+    "rule_based": [
+      [
+        12,
+        1,
+        13,
+        3,
+        2,
+        1,
+        4,
+        0,
+        90
+      ],
+      [
+        1,
+        17,
+        8,
+        1,
+        1,
+        0,
+        0,
+        0,
+        54
+      ],
+      [
+        0,
+        0,
+        10,
+        3,
+        0,
+        0,
+        2,
+        0,
+        27
+      ],
+      [
+        0,
+        1,
+        1,
+        6,
+        0,
+        1,
+        0,
+        0,
+        28
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        8
+      ],
+      [
+        1,
+        0,
+        2,
+        0,
+        0,
+        3,
+        2,
+        1,
+        5
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        9
+      ],
+      [
+        0,
+        0,
+        8,
+        5,
+        0,
+        1,
+        2,
+        1,
+        57
+      ]
+    ],
+    "distilbert": [
+      [
+        12,
+        1,
+        17,
+        5,
+        2,
+        2,
+        4,
+        0,
+        83
+      ],
+      [
+        0,
+        22,
+        11,
+        1,
+        2,
+        0,
+        0,
+        0,
+        46
+      ],
+      [
+        1,
+        0,
+        11,
+        4,
+        0,
+        1,
+        2,
+        0,
+        23
+      ],
+      [
+        0,
+        1,
+        1,
+        9,
+        1,
+        1,
+        0,
+        0,
+        24
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        6
+      ],
+      [
+        1,
+        0,
+        2,
+        0,
+        0,
+        3,
+        2,
+        1,
+        5
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        1,
+        8
+      ],
+      [
+        0,
+        0,
+        8,
+        5,
+        0,
+        1,
+        3,
+        1,
+        56
+      ]
+    ],
+    "bert_base": [
+      [
+        13,
+        1,
+        16,
+        5,
+        2,
+        2,
+        4,
+        0,
+        83
+      ],
+      [
+        0,
+        22,
+        10,
+        1,
+        1,
+        0,
+        0,
+        0,
+        48
+      ],
+      [
+        1,
+        0,
+        10,
+        4,
+        0,
+        0,
+        2,
+        0,
+        25
+      ],
+      [
+        0,
+        1,
+        1,
+        7,
+        1,
+        1,
+        0,
+        0,
+        26
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        7
+      ],
+      [
+        1,
+        0,
+        2,
+        0,
+        0,
+        3,
+        2,
+        1,
+        5
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        9
+      ],
+      [
+        0,
+        0,
+        8,
+        5,
+        0,
+        1,
+        3,
+        1,
+        56
+      ]
+    ]
+  },
+  "note": "Ground truth is human annotation. 'accuracy' is agreement with a human; 'agreement_with_weak_labeller' is a diagnostic showing how far each model reproduces its noisy training signal. Never quote the second as accuracy."
+}

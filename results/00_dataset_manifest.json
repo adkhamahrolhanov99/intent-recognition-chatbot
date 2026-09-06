@@ -1,0 +1,84 @@
+{
+  "step": "00_build_dataset",
+  "run_at": "2026-08-30T12:16:43+00:00",
+  "seed": 42,
+  "source": {
+    "file": "twcs.csv",
+    "rows": 2811774
+  },
+  "pool": {
+    "cleaned_inbound": 1463756,
+    "gold_held_out": 1000,
+    "after_holdout": 1462756,
+    "raw_rows": 2811774
+  },
+  "weak_labeller": {
+    "rules_from": "FINALL!/03_Code/train_twitter_intent.py",
+    "classes": [
+      "escalation",
+      "cancellation",
+      "refund_request",
+      "tracking",
+      "technical_issue",
+      "feedback",
+      "complaint",
+      "inquiry"
+    ],
+    "n_patterns": 39,
+    "matched": 451929,
+    "coverage": 0.309,
+    "discarded_unmatched": 1010827,
+    "confidence_scheme": {
+      "two_or_more_patterns": 1.0,
+      "one_pattern": 0.7
+    }
+  },
+  "balancing": {
+    "max_per_class": 5000,
+    "per_class": {
+      "escalation": {
+        "available": 5622,
+        "taken": 5000
+      },
+      "cancellation": {
+        "available": 33622,
+        "taken": 5000
+      },
+      "refund_request": {
+        "available": 24471,
+        "taken": 5000
+      },
+      "tracking": {
+        "available": 12454,
+        "taken": 5000
+      },
+      "technical_issue": {
+        "available": 52736,
+        "taken": 5000
+      },
+      "feedback": {
+        "available": 84562,
+        "taken": 5000
+      },
+      "complaint": {
+        "available": 39700,
+        "taken": 5000
+      },
+      "inquiry": {
+        "available": 198762,
+        "taken": 5000
+      }
+    }
+  },
+  "splits": {
+    "train": 28000,
+    "val": 6000,
+    "weak_test": 6000,
+    "fractions": [
+      0.7,
+      0.15,
+      0.15
+    ]
+  },
+  "note": "weak_test diagnoses agreement with the labeller only. All reported performance comes from the hand-annotated gold set, which was removed from the pool before any split was made."
+}

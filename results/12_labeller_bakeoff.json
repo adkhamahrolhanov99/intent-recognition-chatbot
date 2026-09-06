@@ -1,0 +1,70 @@
+{
+  "run_at": "2026-09-02T10:11:26+00:00",
+  "seed": 42,
+  "runs": {
+    "qwen2.5:7b|zero-shot": {
+      "model": "qwen2.5:7b",
+      "condition": "zero-shot",
+      "accuracy": 0.605,
+      "n": 200,
+      "unparsed": 1,
+      "seconds_per_message": 0.356
+    },
+    "qwen2.5:7b|few-shot": {
+      "model": "qwen2.5:7b",
+      "condition": "few-shot",
+      "accuracy": 0.705,
+      "n": 200,
+      "unparsed": 0,
+      "seconds_per_message": 0.351
+    },
+    "gemma3:12b|zero-shot": {
+      "model": "gemma3:12b",
+      "condition": "zero-shot",
+      "accuracy": 0.72,
+      "n": 200,
+      "unparsed": 0,
+      "seconds_per_message": 1.229
+    },
+    "gemma3:12b|few-shot": {
+      "model": "gemma3:12b",
+      "condition": "few-shot",
+      "accuracy": 0.7,
+      "n": 200,
+      "unparsed": 0,
+      "seconds_per_message": 1.534
+    },
+    "phi4:latest|zero-shot": {
+      "model": "phi4:latest",
+      "condition": "zero-shot",
+      "accuracy": 0.62,
+      "n": 200,
+      "unparsed": 0,
+      "seconds_per_message": 0.62
+    },
+    "phi4:latest|few-shot": {
+      "model": "phi4:latest",
+      "condition": "few-shot",
+      "accuracy": 0.66,
+      "n": 200,
+      "unparsed": 0,
+      "seconds_per_message": 0.602
+    },
+    "qwen3:8b|zero-shot": {
+      "model": "qwen3:8b",
+      "condition": "zero-shot",
+      "accuracy": 0.0,
+      "n": 200,
+      "unparsed": 200,
+      "seconds_per_message": 0.609
+    },
+    "qwen3:8b|few-shot": {
+      "model": "qwen3:8b",
+      "condition": "few-shot",
+      "accuracy": 0.0,
+      "n": 200,
+      "unparsed": 200,
+      "seconds_per_message": 0.685
+    }
+  }
+}

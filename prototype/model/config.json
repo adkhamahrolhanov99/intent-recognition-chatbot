@@ -1,0 +1,44 @@
+{
+  "activation": "gelu",
+  "architectures": [
+    "DistilBertForSequenceClassification"
+  ],
+  "attention_dropout": 0.1,
+  "dim": 768,
+  "dropout": 0.1,
+  "dtype": "float32",
+  "hidden_dim": 3072,
+  "id2label": {
+    "0": "escalation",
+    "1": "cancellation",
+    "2": "refund_request",
+    "3": "tracking",
+    "4": "technical_issue",
+    "5": "feedback",
+    "6": "complaint",
+    "7": "inquiry"
+  },
+  "initializer_range": 0.02,
+  "label2id": {
+    "cancellation": 1,
+    "complaint": 6,
+    "escalation": 0,
+    "feedback": 5,
+    "inquiry": 7,
+    "refund_request": 2,
+    "technical_issue": 4,
+    "tracking": 3
+  },
+  "max_position_embeddings": 512,
+  "model_type": "distilbert",
+  "n_heads": 12,
+  "n_layers": 6,
+  "pad_token_id": 0,
+  "problem_type": "single_label_classification",
+  "qa_dropout": 0.1,
+  "seq_classif_dropout": 0.2,
+  "sinusoidal_pos_embds": false,
+  "tie_weights_": true,
+  "transformers_version": "4.57.6",
+  "vocab_size": 30522
+}

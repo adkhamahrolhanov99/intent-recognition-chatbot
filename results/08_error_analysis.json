@@ -1,0 +1,70 @@
+{
+ "in_scope_accuracy": 0.4815,
+ "in_scope_n": 324,
+ "errors_total": 242,
+ "errors_on_human_ambiguous_pairs": 174,
+ "share_on_human_ambiguous": 0.719,
+ "human_ambiguous_pairs": [
+  [
+   "other",
+   "tracking"
+  ],
+  [
+   "inquiry",
+   "technical_issue"
+  ],
+  [
+   "inquiry",
+   "refund_request"
+  ],
+  [
+   "other",
+   "technical_issue"
+  ],
+  [
+   "complaint",
+   "other"
+  ],
+  [
+   "inquiry",
+   "tracking"
+  ],
+  [
+   "feedback",
+   "other"
+  ],
+  [
+   "complaint",
+   "feedback"
+  ],
+  [
+   "complaint",
+   "technical_issue"
+  ],
+  [
+   "complaint",
+   "refund_request"
+  ],
+  [
+   "complaint",
+   "tracking"
+  ],
+  [
+   "escalation",
+   "inquiry"
+  ],
+  [
+   "refund_request",
+   "technical_issue"
+  ],
+  [
+   "inquiry",
+   "other"
+  ],
+  [
+   "complaint",
+   "inquiry"
+  ]
+ ],
+ "self_disagreement_rate": 0.42
+}

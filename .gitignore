@@ -1,0 +1,15 @@
+models/
+models_9class/
+data/raw/
+data/cache/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+prototype/conversations.db
+prototype/__pycache__/
+colab_*.zip
+ziVxvXb6/
+refcheck/
+thesis/backups/
+thesis/esigned/

@@ -1,0 +1,276 @@
+{
+  "models": {
+    "microsoft/deberta-v3-base": {
+      "error": "ValueError: Attempting to unscale FP16 gradients."
+    },
+    "vinai/bertweet-base": {
+      "checkpoint": "vinai/bertweet-base",
+      "params_millions": 134.9,
+      "weak_val_accuracy": 96.73,
+      "weak_val_macro_f1": 0.967,
+      "epochs": 3,
+      "batch_size": 32,
+      "train_seconds": 395.2,
+      "gold_accuracy": 30.15,
+      "gold_macro_f1": 0.2695,
+      "gold_per_class": {
+        "cancellation": {
+          "precision": 0.08333333333333333,
+          "recall": 1.0,
+          "f1-score": 0.15384615384615385,
+          "support": 1.0
+        },
+        "complaint": {
+          "precision": 0.8333333333333334,
+          "recall": 0.11904761904761904,
+          "f1-score": 0.20833333333333331,
+          "support": 126.0
+        },
+        "escalation": {
+          "precision": 0.25,
+          "recall": 0.2,
+          "f1-score": 0.22222222222222224,
+          "support": 10.0
+        },
+        "feedback": {
+          "precision": 0.3,
+          "recall": 0.16216216216216217,
+          "f1-score": 0.2105263157894737,
+          "support": 37.0
+        },
+        "inquiry": {
+          "precision": 0.22641509433962265,
+          "recall": 0.2857142857142857,
+          "f1-score": 0.25263157894736843,
+          "support": 42.0
+        },
+        "refund_request": {
+          "precision": 0.5,
+          "recall": 0.21428571428571427,
+          "f1-score": 0.3,
+          "support": 14.0
+        },
+        "technical_issue": {
+          "precision": 0.8214285714285714,
+          "recall": 0.2804878048780488,
+          "f1-score": 0.4181818181818182,
+          "support": 82.0
+        },
+        "tracking": {
+          "precision": 0.42857142857142855,
+          "recall": 0.25,
+          "f1-score": 0.3157894736842105,
+          "support": 12.0
+        },
+        "other": {
+          "precision": 0.22357723577235772,
+          "recall": 0.7432432432432432,
+          "f1-score": 0.34375,
+          "support": 74.0
+        }
+      }
+    },
+    "cardiffnlp/twitter-roberta-base": {
+      "checkpoint": "cardiffnlp/twitter-roberta-base",
+      "params_millions": 124.7,
+      "weak_val_accuracy": 96.93,
+      "weak_val_macro_f1": 0.969,
+      "epochs": 3,
+      "batch_size": 32,
+      "train_seconds": 382.8,
+      "gold_accuracy": 29.9,
+      "gold_macro_f1": 0.261,
+      "gold_per_class": {
+        "cancellation": {
+          "precision": 0.09090909090909091,
+          "recall": 1.0,
+          "f1-score": 0.16666666666666669,
+          "support": 1.0
+        },
+        "complaint": {
+          "precision": 0.8333333333333334,
+          "recall": 0.11904761904761904,
+          "f1-score": 0.20833333333333331,
+          "support": 126.0
+        },
+        "escalation": {
+          "precision": 0.3333333333333333,
+          "recall": 0.2,
+          "f1-score": 0.25,
+          "support": 10.0
+        },
+        "feedback": {
+          "precision": 0.3,
+          "recall": 0.16216216216216217,
+          "f1-score": 0.2105263157894737,
+          "support": 37.0
+        },
+        "inquiry": {
+          "precision": 0.21818181818181817,
+          "recall": 0.2857142857142857,
+          "f1-score": 0.24742268041237114,
+          "support": 42.0
+        },
+        "refund_request": {
+          "precision": 0.375,
+          "recall": 0.21428571428571427,
+          "f1-score": 0.2727272727272727,
+          "support": 14.0
+        },
+        "technical_issue": {
+          "precision": 0.7931034482758621,
+          "recall": 0.2804878048780488,
+          "f1-score": 0.41441441441441446,
+          "support": 82.0
+        },
+        "tracking": {
+          "precision": 0.4,
+          "recall": 0.16666666666666666,
+          "f1-score": 0.23529411764705882,
+          "support": 12.0
+        },
+        "other": {
+          "precision": 0.22357723577235772,
+          "recall": 0.7432432432432432,
+          "f1-score": 0.34375,
+          "support": 74.0
+        }
+      }
+    },
+    "google/electra-base-discriminator": {
+      "checkpoint": "google/electra-base-discriminator",
+      "params_millions": 109.5,
+      "weak_val_accuracy": 96.52,
+      "weak_val_macro_f1": 0.9649,
+      "epochs": 3,
+      "batch_size": 32,
+      "train_seconds": 378.9,
+      "gold_accuracy": 31.16,
+      "gold_macro_f1": 0.2805,
+      "gold_per_class": {
+        "cancellation": {
+          "precision": 0.09090909090909091,
+          "recall": 1.0,
+          "f1-score": 0.16666666666666669,
+          "support": 1.0
+        },
+        "complaint": {
+          "precision": 0.7777777777777778,
+          "recall": 0.1111111111111111,
+          "f1-score": 0.19444444444444445,
+          "support": 126.0
+        },
+        "escalation": {
+          "precision": 0.2222222222222222,
+          "recall": 0.2,
+          "f1-score": 0.2105263157894737,
+          "support": 10.0
+        },
+        "feedback": {
+          "precision": 0.37037037037037035,
+          "recall": 0.2702702702702703,
+          "f1-score": 0.3125,
+          "support": 37.0
+        },
+        "inquiry": {
+          "precision": 0.2037037037037037,
+          "recall": 0.2619047619047619,
+          "f1-score": 0.22916666666666666,
+          "support": 42.0
+        },
+        "refund_request": {
+          "precision": 0.5,
+          "recall": 0.2857142857142857,
+          "f1-score": 0.36363636363636365,
+          "support": 14.0
+        },
+        "technical_issue": {
+          "precision": 0.9,
+          "recall": 0.32926829268292684,
+          "f1-score": 0.4821428571428572,
+          "support": 82.0
+        },
+        "tracking": {
+          "precision": 0.3333333333333333,
+          "recall": 0.16666666666666666,
+          "f1-score": 0.2222222222222222,
+          "support": 12.0
+        },
+        "other": {
+          "precision": 0.225531914893617,
+          "recall": 0.7162162162162162,
+          "f1-score": 0.343042071197411,
+          "support": 74.0
+        }
+      }
+    },
+    "roberta-large": {
+      "checkpoint": "roberta-large",
+      "params_millions": 355.4,
+      "weak_val_accuracy": 98.07,
+      "weak_val_macro_f1": 0.9807,
+      "epochs": 3,
+      "batch_size": 16,
+      "train_seconds": 1348.9,
+      "gold_accuracy": 28.39,
+      "gold_macro_f1": 0.2237,
+      "gold_per_class": {
+        "cancellation": {
+          "precision": 0.09090909090909091,
+          "recall": 1.0,
+          "f1-score": 0.16666666666666669,
+          "support": 1.0
+        },
+        "complaint": {
+          "precision": 0.8235294117647058,
+          "recall": 0.1111111111111111,
+          "f1-score": 0.19580419580419578,
+          "support": 126.0
+        },
+        "escalation": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 10.0
+        },
+        "feedback": {
+          "precision": 0.3,
+          "recall": 0.16216216216216217,
+          "f1-score": 0.2105263157894737,
+          "support": 37.0
+        },
+        "inquiry": {
+          "precision": 0.21568627450980393,
+          "recall": 0.2619047619047619,
+          "f1-score": 0.23655913978494625,
+          "support": 42.0
+        },
+        "refund_request": {
+          "precision": 0.5,
+          "recall": 0.2857142857142857,
+          "f1-score": 0.36363636363636365,
+          "support": 14.0
+        },
+        "technical_issue": {
+          "precision": 0.8333333333333334,
+          "recall": 0.24390243902439024,
+          "f1-score": 0.37735849056603776,
+          "support": 82.0
+        },
+        "tracking": {
+          "precision": 0.25,
+          "recall": 0.08333333333333333,
+          "f1-score": 0.125,
+          "support": 12.0
+        },
+        "other": {
+          "precision": 0.21705426356589147,
+          "recall": 0.7567567567567568,
+          "f1-score": 0.3373493975903615,
+          "support": 74.0
+        }
+      }
+    }
+  },
+  "run_at": "2026-08-31T10:47:48+00:00"
+}

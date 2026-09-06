@@ -1,0 +1,127 @@
+{
+  "run_at": "2026-08-30T12:29:22+00:00",
+  "input": "/sessions/charming-relaxed-pasteur/mnt/Thesis/septemberthesis/thesis/working_draft.docx",
+  "output": "/sessions/charming-relaxed-pasteur/mnt/Thesis/septemberthesis/thesis/working_draft.docx",
+  "changes": [
+    {
+      "change": "DELETE",
+      "detail": "DXA row (unused, and misdefined)"
+    },
+    {
+      "change": "ADD",
+      "detail": "BLEU \u2014 Bilingual Evaluation Understudy"
+    },
+    {
+      "change": "ADD",
+      "detail": "CNN \u2014 Convolutional Neural Network"
+    },
+    {
+      "change": "ADD",
+      "detail": "ELMo \u2014 Embeddings from Language Models"
+    },
+    {
+      "change": "ADD",
+      "detail": "LLM \u2014 Large Language Model"
+    },
+    {
+      "change": "ADD",
+      "detail": "ROUGE \u2014 Recall-Oriented Understudy for Gisting Evaluation"
+    },
+    {
+      "change": "RENUMBER",
+      "detail": "3 items moved from numId 21 to 26, restarting at 1 (was 8, 9, 10)"
+    },
+    {
+      "change": "PLACEHOLDER",
+      "detail": "P1: * BERT-base values are projected estimates based on publis..."
+    },
+    {
+      "change": "PLACEHOLDER",
+      "detail": "P2: Sections that require additional experimental runs \u2014 speci..."
+    },
+    {
+      "change": "PLACEHOLDER",
+      "detail": "P3: These preliminary results confirm the feasibility of the p..."
+    },
+    {
+      "change": "PLACEHOLDER",
+      "detail": "P4: ; and a final revision of this conclusions chapter to inco..."
+    },
+    {
+      "change": "PLACEHOLDER",
+      "detail": "P5: measured on a CPU-only environment, which already satisfie..."
+    },
+    {
+      "change": "PLACEHOLDER",
+      "detail": "ref 16 year 2018 -> 2017: Shu, K., Sliva, A., Wang, S., Tang, J., & Liu, H. (2018)..."
+    },
+    {
+      "change": "PLACEHOLDER",
+      "detail": "ref 22 year 2023 -> 2024: Liao, Q. V., & Wortman Vaughan, J. (2023)..."
+    },
+    {
+      "change": "PLACEHOLDER",
+      "detail": "ref 22 DOI corrected (old one 404s): https://doi.org/10.1162/99608f92.8036d0d6..."
+    },
+    {
+      "change": "PLACEHOLDER",
+      "detail": "ref 28 URL corrected (old one 404s): https://jmlr.org/papers/v21/20-1307.html..."
+    },
+    {
+      "change": "PLACEHOLDER",
+      "detail": "ref 32 arXiv ID corrected (pointed at a physics paper): https://arxiv.org/abs/1910.01088..."
+    },
+    {
+      "change": "PLACEHOLDER",
+      "detail": "ref 55 corrected: 2021, EMNLP, third author, working URL: Welivita, A., & Pu, P. (2020). A Large-Scale Dataset for E..."
+    },
+    {
+      "change": "PLACEHOLDER",
+      "detail": "in-text: Liao year: (Liao & Wortman Vaughan, 2023)..."
+    },
+    {
+      "change": "PLACEHOLDER",
+      "detail": "in-text: Welivita citation: (Welivita & Pu, 2020)..."
+    },
+    {
+      "change": "PLACEHOLDER",
+      "detail": "in-text: replaced the fabricated Ijaz citation: a pattern identified as critical for customer retention in..."
+    },
+    {
+      "change": "HYPERLINK",
+      "detail": "ref 22 DOI: display and target both updated"
+    },
+    {
+      "change": "HYPERLINK",
+      "detail": "ref 28 URL: display and target both updated"
+    },
+    {
+      "change": "SKIP",
+      "detail": "ref 32 arXiv: no hyperlink field (plain text path handled it)"
+    },
+    {
+      "change": "SKIP",
+      "detail": "ref 55 URL: no hyperlink field (plain text path handled it)"
+    },
+    {
+      "change": "DELETE",
+      "detail": "ref 33 (Ijaz et al.) \u2014 publication does not exist"
+    },
+    {
+      "change": "ADD",
+      "detail": "reference: Liu-Thompkins, Y., Okazaki, S., & Li, H. (2022). Artificial ..."
+    },
+    {
+      "change": "ADD",
+      "detail": "reference: Ratner, A., Bach, S. H., Ehrenberg, H., Fries, J., Wu, S., &..."
+    },
+    {
+      "change": "ADD",
+      "detail": "reference: Cohen, J. (1960). A Coefficient of Agreement for Nominal Sca..."
+    },
+    {
+      "change": "ADD",
+      "detail": "reference: Zhou, Z.-H. (2018). A Brief Introduction to Weakly Supervise..."
+    }
+  ]
+}
