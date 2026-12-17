@@ -1,0 +1,200 @@
+{
+  "run_at": "2026-08-31T11:39:37+00:00",
+  "host": {
+    "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+    "cpu": "arm",
+    "python": "3.14.6"
+  },
+  "checks": [
+    {
+      "name": "Model loads with the expected 8 classes",
+      "pass": true
+    },
+    {
+      "name": "Generates responses with the local LLM",
+      "pass": true
+    },
+    {
+      "name": "Falls back to templates when the LLM is unavailable",
+      "pass": true
+    },
+    {
+      "name": "Fallback responds immediately rather than waiting on a timeout",
+      "pass": true
+    },
+    {
+      "name": "Awkward input handled without an error",
+      "pass": true
+    },
+    {
+      "name": "Classifier verdict reaches the interface before generated text",
+      "pass": true
+    }
+  ],
+  "model": {
+    "file": "model.onnx",
+    "size_mb": 67.4,
+    "classes": [
+      "cancellation",
+      "complaint",
+      "escalation",
+      "feedback",
+      "inquiry",
+      "refund_request",
+      "technical_issue",
+      "tracking"
+    ]
+  },
+  "python": {
+    "executable": "/Users/adham/Thesis/crm_chatbot_v2/.venv/bin/python",
+    "source": "crm_chatbot_v2/.venv"
+  },
+  "ollama": {
+    "running": true,
+    "models": [
+      "qwen2.5:1.5b",
+      "qwen3:4b",
+      "qwen2.5-coder:7b",
+      "qwen2.5-coder:14b",
+      "mistral-small:latest",
+      "gemma3:12b",
+      "phi4:latest",
+      "deepseek-r1:8b",
+      "qwen3:8b",
+      "mistral:latest",
+      "phi3.5:latest",
+      "gemma2:9b",
+      "qwen3-vl:4b",
+      "deepseek-coder:6.7b",
+      "llama3:8b",
+      "qwen2.5:7b",
+      "qwen3.5:latest"
+    ]
+  },
+  "latency": {
+    "n": 100,
+    "mean_ms": 5.88,
+    "p50_ms": 5.87,
+    "p95_ms": 12.0,
+    "p99_ms": 17.65,
+    "max_ms": 17.65
+  },
+  "intents": {
+    "rows": [
+      {
+        "message": "my parcel was supposed to arrive on monday and it is",
+        "expected": "tracking",
+        "predicted": "tracking",
+        "confidence": 0.99,
+        "sentiment": "neutral",
+        "endpoints_agree": true
+      },
+      {
+        "message": "i want my money back for this order",
+        "expected": "refund_request",
+        "predicted": "refund_request",
+        "confidence": 0.997,
+        "sentiment": "positive",
+        "endpoints_agree": true
+      },
+      {
+        "message": "the app crashes every time i open the payments page",
+        "expected": "technical_issue",
+        "predicted": "technical_issue",
+        "confidence": 0.997,
+        "sentiment": "neutral",
+        "endpoints_agree": true
+      },
+      {
+        "message": "this is the third time i am contacting you and nobod",
+        "expected": "escalation",
+        "predicted": "inquiry",
+        "confidence": 0.349,
+        "sentiment": "neutral",
+        "endpoints_agree": true
+      },
+      {
+        "message": "please cancel my subscription",
+        "expected": "cancellation",
+        "predicted": "cancellation",
+        "confidence": 0.998,
+        "sentiment": "positive",
+        "endpoints_agree": true
+      },
+      {
+        "message": "your support team was genuinely helpful today, thank",
+        "expected": "feedback",
+        "predicted": "feedback",
+        "confidence": 0.994,
+        "sentiment": "positive",
+        "endpoints_agree": true
+      },
+      {
+        "message": "what are your opening hours on saturday",
+        "expected": "inquiry",
+        "predicted": "inquiry",
+        "confidence": 0.995,
+        "sentiment": "neutral",
+        "endpoints_agree": true
+      },
+      {
+        "message": "i am extremely disappointed with the quality of this",
+        "expected": "complaint",
+        "predicted": "inquiry",
+        "confidence": 0.794,
+        "sentiment": "negative",
+        "endpoints_agree": true
+      }
+    ],
+    "endpoints_agree": 8,
+    "informal_match": 6
+  },
+  "greeting": {
+    "reply": "Hi there! Welcome to support. What can I assist you with?",
+    "ms": 2.8
+  },
+  "generation_llm": {
+    "source": "llm",
+    "mean_ms_to_meta": 6.7,
+    "mean_ms_to_first_token": 133.3,
+    "mean_ms_total": 635.4
+  },
+  "edge_cases": [
+    {
+      "case": "empty-ish",
+      "ok": true,
+      "intent": "inquiry"
+    },
+    {
+      "case": "emoji only",
+      "ok": true,
+      "intent": "inquiry"
+    },
+    {
+      "case": "single word",
+      "ok": true,
+      "intent": "inquiry"
+    },
+    {
+      "case": "non-English",
+      "ok": true,
+      "intent": "inquiry"
+    },
+    {
+      "case": "very long",
+      "ok": true,
+      "intent": "tracking"
+    },
+    {
+      "case": "punctuation",
+      "ok": true,
+      "intent": "inquiry"
+    }
+  ],
+  "generation_fallback": {
+    "source": "template",
+    "mean_ms_to_meta": 6.2,
+    "mean_ms_to_first_token": 6.3,
+    "mean_ms_total": 7.2
+  }
+}

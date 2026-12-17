@@ -1,0 +1,127 @@
+{
+  "step": "07_banking77",
+  "run_at": "2026-09-01T10:33:39+00:00",
+  "seed": 42,
+  "dataset": {
+    "name": "Banking77 (Casanueva et al., 2020)",
+    "train": 10003,
+    "test": 3080,
+    "n_classes": 77
+  },
+  "note": "Preliminary validation of the pipeline on curated benchmark data, run with 01_train.py unmodified. Latency is not measured here; Section 6.5 measures it on the deployment machine.",
+  "models": {
+    "rule_based": {
+      "accuracy": 0.3116883116883117,
+      "macro_f1": 0.31786397293165425,
+      "coverage": 0.9451298701298702,
+      "seconds": 0.3
+    },
+    "tfidf_lr": {
+      "accuracy": 0.8587662337662337,
+      "macro_f1": 0.8580606803068603,
+      "seconds": 4.1
+    },
+    "distilbert_3ep": {
+      "accuracy": 0.7519480519480519,
+      "macro_f1": 0.7213801069195818,
+      "epochs": 3,
+      "batch_size": 32,
+      "device": "cuda",
+      "seconds": 48.1,
+      "note": "Twitter epoch count applied unchanged; still improving at the final epoch (60.4 -> 73.4 -> 75.2), so not converged.",
+      "curve": [
+        {
+          "epoch": 1,
+          "accuracy": 0.603571,
+          "macro_f1": 0.562698,
+          "val_loss": 2.727504
+        },
+        {
+          "epoch": 2,
+          "accuracy": 0.734091,
+          "macro_f1": 0.701876,
+          "val_loss": 1.84019
+        },
+        {
+          "epoch": 3,
+          "accuracy": 0.751948,
+          "macro_f1": 0.72138,
+          "val_loss": 1.590776
+        }
+      ]
+    },
+    "distilbert": {
+      "accuracy": 0.9266,
+      "macro_f1": 0.9267,
+      "epochs": 15,
+      "batch_size": 32,
+      "learning_rate": 2e-05,
+      "device": "cuda",
+      "seconds": 254,
+      "script": "01_train.py --only distilbert --epochs 15 (unmodified)",
+      "converged": "plateau from epoch 10; final six epochs span 92.53-92.76%",
+      "curve": [
+        {
+          "epoch": 1,
+          "accuracy": 0.6338
+        },
+        {
+          "epoch": 2,
+          "accuracy": 0.7958
+        },
+        {
+          "epoch": 3,
+          "accuracy": 0.874
+        },
+        {
+          "epoch": 4,
+          "accuracy": 0.9065
+        },
+        {
+          "epoch": 5,
+          "accuracy": 0.9136
+        },
+        {
+          "epoch": 6,
+          "accuracy": 0.9185
+        },
+        {
+          "epoch": 7,
+          "accuracy": 0.9201
+        },
+        {
+          "epoch": 8,
+          "accuracy": 0.9208
+        },
+        {
+          "epoch": 9,
+          "accuracy": 0.9224
+        },
+        {
+          "epoch": 10,
+          "accuracy": 0.9253
+        },
+        {
+          "epoch": 11,
+          "accuracy": 0.926
+        },
+        {
+          "epoch": 12,
+          "accuracy": 0.9253
+        },
+        {
+          "epoch": 13,
+          "accuracy": 0.9273
+        },
+        {
+          "epoch": 14,
+          "accuracy": 0.9276
+        },
+        {
+          "epoch": 15,
+          "accuracy": 0.9266
+        }
+      ]
+    }
+  }
+}

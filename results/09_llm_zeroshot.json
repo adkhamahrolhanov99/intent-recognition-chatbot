@@ -1,0 +1,67 @@
+{
+  "step": "09_llm_zeroshot",
+  "run_at": "2026-09-02T08:21:17+00:00",
+  "model": "qwen2.5:7b",
+  "n": 398,
+  "unparsed_replies": 1,
+  "accuracy": 0.6106,
+  "macro_f1": 0.4917,
+  "per_class": {
+    "complaint": {
+      "precision": 0.8125,
+      "recall": 0.619,
+      "f1": 0.7027,
+      "support": 126
+    },
+    "technical_issue": {
+      "precision": 0.6147,
+      "recall": 0.8171,
+      "f1": 0.7016,
+      "support": 82
+    },
+    "inquiry": {
+      "precision": 0.463,
+      "recall": 0.5952,
+      "f1": 0.5208,
+      "support": 42
+    },
+    "feedback": {
+      "precision": 0.5918,
+      "recall": 0.7838,
+      "f1": 0.6744,
+      "support": 37
+    },
+    "escalation": {
+      "precision": 0.375,
+      "recall": 0.3,
+      "f1": 0.3333,
+      "support": 10
+    },
+    "refund_request": {
+      "precision": 0.3333,
+      "recall": 0.5714,
+      "f1": 0.4211,
+      "support": 14
+    },
+    "cancellation": {
+      "precision": 0.125,
+      "recall": 1.0,
+      "f1": 0.2222,
+      "support": 1
+    },
+    "tracking": {
+      "precision": 0.2941,
+      "recall": 0.4167,
+      "f1": 0.3448,
+      "support": 12
+    },
+    "other": {
+      "precision": 0.8182,
+      "recall": 0.3649,
+      "f1": 0.5047,
+      "support": 74
+    }
+  },
+  "seconds": 131.4,
+  "note": "Zero-shot, no fine-tuning, evaluated on the same hand-annotated messages used in Section 6.3."
+}

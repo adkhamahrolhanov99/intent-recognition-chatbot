@@ -1,0 +1,32 @@
+{
+  "run_at": "2026-08-30T12:52:08+00:00",
+  "seed": 42,
+  "tfidf_lr": {
+    "val_accuracy": 0.9385,
+    "val_macro_f1": 0.9386379042268024,
+    "train_seconds": 9.7
+  },
+  "distilbert": {
+    "val_accuracy": 0.9828333333333333,
+    "val_macro_f1": 0.982805317420569,
+    "epochs": 3,
+    "device": "cuda",
+    "train_seconds": 170.5
+  },
+  "bert_base": {
+    "val_accuracy": 0.9861666666666666,
+    "val_macro_f1": 0.986146908998283,
+    "epochs": 3,
+    "device": "cuda",
+    "train_seconds": 343.8
+  },
+  "onnx": {
+    "step": "01b_export_onnx",
+    "run_at": "2026-08-31T08:56:18+00:00",
+    "route": "torch.onnx",
+    "source": "/Users/adham/Thesis/septemberthesis/models/distilbert",
+    "fp32_mb": 268.0,
+    "int8_mb": 67.4,
+    "seconds": 4.7
+  }
+}

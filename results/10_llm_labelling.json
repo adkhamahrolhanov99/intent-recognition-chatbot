@@ -1,0 +1,23 @@
+{
+  "step": "10_llm_labelling",
+  "run_at": "2026-09-02T09:00:16+00:00",
+  "model": "qwen2.5:7b",
+  "requested": 6000,
+  "labelled": 5979,
+  "unparsed": 21,
+  "seed": 42,
+  "distribution": {
+    "complaint": 1466,
+    "technical_issue": 1448,
+    "inquiry": 848,
+    "feedback": 835,
+    "other": 523,
+    "refund_request": 309,
+    "tracking": 272,
+    "cancellation": 151,
+    "escalation": 127
+  },
+  "gold_removed_before_sampling": true,
+  "seconds": 1928.8,
+  "note": "Labels produced by the same prompt that scored 61.06% zero-shot on the gold set (results/09_llm_zeroshot.json)."
+}

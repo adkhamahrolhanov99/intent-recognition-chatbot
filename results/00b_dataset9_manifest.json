@@ -1,0 +1,60 @@
+{
+  "step": "00b_add_other_class",
+  "run_at": "2026-08-31T04:27:10+00:00",
+  "seed": 42,
+  "classes": [
+    "complaint",
+    "technical_issue",
+    "inquiry",
+    "feedback",
+    "escalation",
+    "refund_request",
+    "cancellation",
+    "tracking",
+    "other"
+  ],
+  "rationale": "The 8-class model could not reject out-of-scope messages, which are 18.6% of the hand-annotated gold set. The reject class is trained on messages the keyword rules failed to match. Gold messages were excluded from the pool before any of this, and gold labels are not used here.",
+  "per_class": {
+    "complaint": {
+      "available": 39700,
+      "taken": 5000
+    },
+    "technical_issue": {
+      "available": 52736,
+      "taken": 5000
+    },
+    "inquiry": {
+      "available": 198762,
+      "taken": 5000
+    },
+    "feedback": {
+      "available": 84562,
+      "taken": 5000
+    },
+    "escalation": {
+      "available": 5622,
+      "taken": 5000
+    },
+    "refund_request": {
+      "available": 24471,
+      "taken": 5000
+    },
+    "cancellation": {
+      "available": 33622,
+      "taken": 5000
+    },
+    "tracking": {
+      "available": 12454,
+      "taken": 5000
+    },
+    "other": {
+      "available": 1010827,
+      "taken": 5000
+    }
+  },
+  "splits": {
+    "train": 31500,
+    "val": 6750,
+    "weak_test": 6750
+  }
+}

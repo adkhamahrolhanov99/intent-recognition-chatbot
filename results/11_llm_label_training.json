@@ -1,0 +1,134 @@
+{
+  "step": "11_llm_label_training",
+  "run_at": "2026-09-02T15:53:30+00:00",
+  "n_train": 11972,
+  "n_gold": 398,
+  "seed": 42,
+  "labels_from": "qwen2.5:7b few-shot prompt (data/llm_labelled_fewshot.csv; results/10_llm_labelling_fewshot.json)",
+  "models": {
+    "tfidf_lr_llm_labels": {
+      "accuracy": 0.608,
+      "macro_f1": 0.3513,
+      "per_class": {
+        "cancellation": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 1
+        },
+        "complaint": {
+          "precision": 0.625,
+          "recall": 0.873,
+          "f1-score": 0.7285,
+          "support": 126
+        },
+        "escalation": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 10
+        },
+        "feedback": {
+          "precision": 0.5862,
+          "recall": 0.4595,
+          "f1-score": 0.5152,
+          "support": 37
+        },
+        "inquiry": {
+          "precision": 0.6087,
+          "recall": 0.3333,
+          "f1-score": 0.4308,
+          "support": 42
+        },
+        "other": {
+          "precision": 0.5195,
+          "recall": 0.5405,
+          "f1-score": 0.5298,
+          "support": 74
+        },
+        "refund_request": {
+          "precision": 0.2,
+          "recall": 0.0714,
+          "f1-score": 0.1053,
+          "support": 14
+        },
+        "technical_issue": {
+          "precision": 0.6782,
+          "recall": 0.7195,
+          "f1-score": 0.6982,
+          "support": 82
+        },
+        "tracking": {
+          "precision": 1.0,
+          "recall": 0.0833,
+          "f1-score": 0.1538,
+          "support": 12
+        }
+      },
+      "seconds": 1.3
+    },
+    "distilbert_llm_labels": {
+      "accuracy": 0.6482,
+      "macro_f1": 0.5087,
+      "per_class": {
+        "cancellation": {
+          "precision": 0.25,
+          "recall": 1.0,
+          "f1-score": 0.4,
+          "support": 1
+        },
+        "complaint": {
+          "precision": 0.7541,
+          "recall": 0.7302,
+          "f1-score": 0.7419,
+          "support": 126
+        },
+        "escalation": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 10
+        },
+        "feedback": {
+          "precision": 0.5745,
+          "recall": 0.7297,
+          "f1-score": 0.6429,
+          "support": 37
+        },
+        "inquiry": {
+          "precision": 0.5,
+          "recall": 0.5952,
+          "f1-score": 0.5435,
+          "support": 42
+        },
+        "other": {
+          "precision": 0.6102,
+          "recall": 0.4865,
+          "f1-score": 0.5414,
+          "support": 74
+        },
+        "refund_request": {
+          "precision": 0.4,
+          "recall": 0.5714,
+          "f1-score": 0.4706,
+          "support": 14
+        },
+        "technical_issue": {
+          "precision": 0.7442,
+          "recall": 0.7805,
+          "f1-score": 0.7619,
+          "support": 82
+        },
+        "tracking": {
+          "precision": 0.5556,
+          "recall": 0.4167,
+          "f1-score": 0.4762,
+          "support": 12
+        }
+      },
+      "seconds": 1718.5,
+      "device": "mps",
+      "epochs": 5
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "note": "Validation accuracy here is agreement with the WEAK labels, not accuracy against human annotation. Never quote these as the headline result.",
+  "models": [
+    {
+      "model": "distilbert",
+      "epochs": 3,
+      "final_val_accuracy": 98.28,
+      "final_val_macro_f1": 0.9828,
+      "final_eval_loss": 0.0768,
+      "train_seconds": 160.0,
+      "train_samples_per_second": 525.0,
+      "per_epoch": [
+        {
+          "epoch": 1.0,
+          "accuracy": 96.95,
+          "macro_f1": 0.9695,
+          "loss": 0.1269
+        },
+        {
+          "epoch": 2.0,
+          "accuracy": 97.9,
+          "macro_f1": 0.979,
+          "loss": 0.0888
+        },
+        {
+          "epoch": 3.0,
+          "accuracy": 98.28,
+          "macro_f1": 0.9828,
+          "loss": 0.0768
+        }
+      ]
+    },
+    {
+      "model": "bert_base",
+      "epochs": 3,
+      "final_val_accuracy": 98.62,
+      "final_val_macro_f1": 0.9861,
+      "final_eval_loss": 0.0586,
+      "train_seconds": 319.4,
+      "train_samples_per_second": 263.0,
+      "per_epoch": [
+        {
+          "epoch": 1.0,
+          "accuracy": 97.18,
+          "macro_f1": 0.9717,
+          "loss": 0.1132
+        },
+        {
+          "epoch": 2.0,
+          "accuracy": 98.3,
+          "macro_f1": 0.983,
+          "loss": 0.0725
+        },
+        {
+          "epoch": 3.0,
+          "accuracy": 98.62,
+          "macro_f1": 0.9861,
+          "loss": 0.0586
+        }
+      ]
+    }
+  ]
+}

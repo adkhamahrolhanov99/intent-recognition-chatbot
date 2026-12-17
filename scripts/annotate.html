@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Intent annotation — gold test set</title>
+<style>
+  :root{
+    --bg:#12141a; --panel:#1a1d26; --line:#2b303d; --text:#e6e8ee;
+    --muted:#8b93a7; --accent:#5b8def; --ok:#3fb950; --warn:#d29922;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#f6f7f9; --panel:#fff; --line:#e2e5ea; --text:#1a1d26;
+           --muted:#69718a; --accent:#3366dd; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+       font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:24px 20px 60px}
+  header{display:flex;align-items:baseline;gap:12px;margin-bottom:4px}
+  h1{font-size:17px;margin:0;font-weight:650;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:13px}
+
+  .bar{height:5px;background:var(--line);border-radius:3px;overflow:hidden;margin:16px 0 8px}
+  .bar>i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+  .stats{display:flex;gap:18px;color:var(--muted);font-size:12.5px;
+         font-variant-numeric:tabular-nums;margin-bottom:20px;flex-wrap:wrap}
+  .stats b{color:var(--text);font-weight:600}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+        padding:26px 28px;min-height:170px;display:flex;flex-direction:column;
+        justify-content:center}
+  .msg{font-size:21px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+  .orig{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);
+        color:var(--muted);font-size:13px;white-space:pre-wrap;display:none}
+  .orig.show{display:block}
+  .gid{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;
+       margin-bottom:10px;letter-spacing:.02em}
+
+  .keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+        gap:8px;margin-top:18px}
+  button.k{display:flex;align-items:center;gap:10px;text-align:left;
+     background:var(--panel);border:1px solid var(--line);color:var(--text);
+     border-radius:9px;padding:11px 13px;cursor:pointer;font-size:14px;
+     font-family:inherit;transition:border-color .12s,background .12s}
+  button.k:hover{border-color:var(--accent)}
+  button.k kbd{background:var(--line);border-radius:5px;padding:2px 8px;
+     font:600 12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;min-width:24px;
+     text-align:center;color:var(--text)}
+  button.k .d{color:var(--muted);font-size:12px;display:block;margin-top:1px}
+
+  .row{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap;align-items:center}
+  .btn{background:transparent;border:1px solid var(--line);color:var(--muted);
+       border-radius:8px;padding:8px 13px;cursor:pointer;font:inherit;font-size:13px}
+  .btn:hover{border-color:var(--accent);color:var(--text)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  .btn.primary:disabled{opacity:.4;cursor:not-allowed}
+  .spacer{flex:1}
+
+  .drop{border:2px dashed var(--line);border-radius:12px;padding:44px 20px;
+        text-align:center;color:var(--muted);cursor:pointer}
+  .drop:hover{border-color:var(--accent)}
+  .drop b{color:var(--text);display:block;margin-bottom:6px;font-size:15px}
+
+  .done{text-align:center;padding:40px 20px}
+  .done h2{margin:0 0 8px;font-size:19px}
+  .tally{margin:22px auto 0;max-width:420px;text-align:left}
+  .tally div{display:flex;justify-content:space-between;padding:6px 0;
+             border-bottom:1px solid var(--line);font-size:13.5px;
+             font-variant-numeric:tabular-nums}
+  .hint{color:var(--muted);font-size:12.5px;margin-top:18px;line-height:1.7}
+  .hint code{background:var(--line);padding:1px 6px;border-radius:4px;
+             font:12px ui-monospace,Menlo,monospace}
+  .flash{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);
+     background:var(--panel);border:1px solid var(--line);border-radius:8px;
+     padding:9px 16px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
+  .flash.show{opacity:1}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Intent annotation</h1>
+    <span class="sub" id="fileName">no file loaded</span>
+  </header>
+
+  <!-- ---------- loader ---------- -->
+  <div id="loader">
+    <div class="drop" id="drop">
+      <b>Drop gold_pool.csv here, or click to choose</b>
+      Needs the columns <code>gold_id</code> and <code>clean_text</code>
+    </div>
+    <div class="hint">
+      Work in sittings of about 250. Accuracy falls off well before you notice it does.<br>
+      Progress saves automatically in this browser after every message, so closing the
+      tab is safe — reload the same file and you carry on where you stopped.
+    </div>
+  </div>
+
+  <!-- ---------- annotation ---------- -->
+  <div id="work" class="hidden">
+    <div class="bar"><i id="fill"></i></div>
+    <div class="stats">
+      <span><b id="nDone">0</b> / <span id="nTotal">0</span> done</span>
+      <span><b id="rate">—</b> per min</span>
+      <span><b id="eta">—</b> left</span>
+      <span><b id="sess">0</b> this sitting</span>
+    </div>
+
+    <div class="card">
+      <div class="gid" id="gid"></div>
+      <div class="msg" id="msg"></div>
+      <div class="orig" id="orig"></div>
+    </div>
+
+    <div class="keys" id="keys"></div>
+
+    <div class="row">
+      <button class="btn" id="back">← Back</button>
+      <button class="btn" id="toggleOrig">Show raw text (R)</button>
+      <span class="spacer"></span>
+      <button class="btn" id="exportMid">Export progress</button>
+      <button class="btn" id="reset">Start over</button>
+    </div>
+
+    <div class="hint">
+      Number keys to label · <code>0</code> none of these · <code>U</code> unsure ·
+      <code>R</code> raw text · <code>←</code> back<br>
+      Pick <b>none of these</b> freely — how often it comes up is itself a result, because
+      the old pipeline silently threw those messages away.
+    </div>
+  </div>
+
+  <!-- ---------- finished ---------- -->
+  <div id="done" class="hidden">
+    <div class="done">
+      <h2>All <span id="doneN"></span> annotated</h2>
+      <p class="sub">Export the CSV, then run <code>compute_kappa.py</code> once the
+         second rater has finished their subset.</p>
+      <div class="row" style="justify-content:center">
+        <button class="btn primary" id="exportEnd">Export annotations.csv</button>
+        <button class="btn" id="review">Review from the start</button>
+      </div>
+      <div class="tally" id="tally"></div>
+    </div>
+  </div>
+</div>
+<div class="flash" id="flash"></div>
+
+<script>
+// Eight classes exactly as INTENT_RULES defines them in train_twitter_intent.py.
+// The `value` strings are what lands in the CSV — they must match the code.
+const CLASSES = [
+  {key:'1', value:'escalation',      label:'Escalation',      desc:'wants a human, manager, legal threat'},
+  {key:'2', value:'cancellation',    label:'Cancellation',    desc:'cancel, unsubscribe, close account'},
+  {key:'3', value:'refund_request',  label:'Refund request',  desc:'refund, money back, wrong charge'},
+  {key:'4', value:'tracking',        label:'Tracking',        desc:'where is my order, delivery status'},
+  {key:'5', value:'technical_issue', label:'Technical issue', desc:'error, crash, cannot log in'},
+  {key:'6', value:'feedback',        label:'Feedback',        desc:'praise, thanks, recommendation'},
+  {key:'7', value:'complaint',       label:'Complaint',       desc:'dissatisfaction, no specific ask'},
+  {key:'8', value:'inquiry',         label:'Inquiry',         desc:'question, asking for information'},
+  {key:'0', value:'other',           label:'None of these',   desc:'fits no class, or not a support message'},
+  {key:'u', value:'unsure',          label:'Unsure',          desc:'genuinely ambiguous — flag it'},
+];
+
+let rows = [], labels = {}, idx = 0, fileKey = '', sessionCount = 0, sessionStart = null;
+
+const $ = id => document.getElementById(id);
+const flash = (t) => { const f=$('flash'); f.textContent=t; f.classList.add('show');
+                       clearTimeout(f._t); f._t=setTimeout(()=>f.classList.remove('show'),1400); };
+
+/* ---------- CSV ---------- */
+// Small RFC4180-ish parser: handles quoted fields, embedded commas and newlines.
+function parseCSV(text){
+  const rows=[]; let row=[], field='', q=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){
+      if(c==='"'){ if(text[i+1]==='"'){field+='"';i++;} else q=false; }
+      else field+=c;
+    } else if(c==='"'){ q=true; }
+    else if(c===','){ row.push(field); field=''; }
+    else if(c==='\n'){ row.push(field); rows.push(row); row=[]; field=''; }
+    else if(c!=='\r'){ field+=c; }
+  }
+  if(field.length||row.length){ row.push(field); rows.push(row); }
+  const head=rows.shift().map(h=>h.trim());
+  return rows.filter(r=>r.length>1).map(r=>Object.fromEntries(head.map((h,i)=>[h,r[i]??''])));
+}
+function toCSV(objs, cols){
+  const esc = v => { v = v==null ? '' : String(v);
+    return /[",\n]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; };
+  return [cols.join(','), ...objs.map(o=>cols.map(c=>esc(o[c])).join(','))].join('\n');
+}
+
+/* ---------- persistence ---------- */
+const storeKey = () => 'annot::'+fileKey;
+function save(){ try{ localStorage.setItem(storeKey(),
+  JSON.stringify({labels, idx, ts:Date.now()})); }catch(e){} }
+function restore(){
+  try{
+    const raw = localStorage.getItem(storeKey()); if(!raw) return false;
+    const d = JSON.parse(raw); labels = d.labels||{}; idx = d.idx||0; return true;
+  }catch(e){ return false; }
+}
+
+/* ---------- load ---------- */
+function loadFile(file){
+  const r = new FileReader();
+  r.onload = () => {
+    const parsed = parseCSV(r.result);
+    if(!parsed.length || !('clean_text' in parsed[0])){
+      alert('That file has no clean_text column. Load gold_pool.csv.'); return;
+    }
+    rows = parsed;
+    fileKey = file.name + '::' + rows.length;
+    const resumed = restore();
+    $('fileName').textContent = file.name + ' · ' + rows.length + ' messages';
+    $('loader').classList.add('hidden');
+    $('work').classList.remove('hidden');
+    sessionStart = Date.now(); sessionCount = 0;
+    if(resumed && Object.keys(labels).length)
+      flash('Resumed — '+Object.keys(labels).length+' already done');
+    // Jump to the first unlabelled row so resuming never re-asks.
+    if(resumed){ const i = rows.findIndex(r=>!labels[r.gold_id]); idx = i===-1 ? rows.length : i; }
+    render();
+  };
+  r.readAsText(file);
+}
+$('drop').onclick = () => {
+  const inp = document.createElement('input');
+  inp.type='file'; inp.accept='.csv,text/csv';
+  inp.onchange = e => e.target.files[0] && loadFile(e.target.files[0]);
+  inp.click();
+};
+['dragover','dragenter'].forEach(ev=>$('drop').addEventListener(ev,e=>{
+  e.preventDefault(); $('drop').style.borderColor='var(--accent)'; }));
+['dragleave','drop'].forEach(ev=>$('drop').addEventListener(ev,e=>{
+  e.preventDefault(); $('drop').style.borderColor=''; }));
+$('drop').addEventListener('drop', e => {
+  const f = e.dataTransfer.files[0]; if(f) loadFile(f); });
+
+/* ---------- buttons ---------- */
+function buildKeys(){
+  $('keys').innerHTML = '';
+  CLASSES.forEach(c=>{
+    const b=document.createElement('button');
+    b.className='k';
+    b.innerHTML = `<kbd>${c.key.toUpperCase()}</kbd><span><span>${c.label}</span>
+                   <span class="d">${c.desc}</span></span>`;
+    b.onclick = () => choose(c.value);
+    $('keys').appendChild(b);
+  });
+}
+buildKeys();
+
+/* ---------- render ---------- */
+function render(){
+  const n = rows.length, done = Object.keys(labels).length;
+  $('nDone').textContent = done; $('nTotal').textContent = n;
+  $('fill').style.width = (done/n*100)+'%';
+
+  if(sessionCount > 2){
+    const mins = (Date.now()-sessionStart)/60000;
+    const rate = sessionCount/mins;
+    $('rate').textContent = rate.toFixed(1);
+    const left = n - done;
+    const m = Math.round(left/rate);
+    $('eta').textContent = m > 90 ? (m/60).toFixed(1)+' h' : m+' min';
+  }
+  $('sess').textContent = sessionCount;
+
+  if(idx >= rows.length){ finish(); return; }
+  $('done').classList.add('hidden'); $('work').classList.remove('hidden');
+
+  const r = rows[idx];
+  $('gid').textContent = (r.gold_id||('#'+(idx+1))) + '  ·  ' + (idx+1) + ' of ' + n;
+  $('msg').textContent = r.clean_text || '(empty)';
+  $('orig').textContent = r.text || '(no raw text column)';
+  $('back').disabled = idx === 0;
+}
+
+function choose(value){
+  const r = rows[idx];
+  if(!r) return;
+  labels[r.gold_id] = value;
+  sessionCount++; idx++;
+  save(); render();
+  if(sessionCount && sessionCount % 250 === 0)
+    flash('250 done — good point to stop for now');
+}
+
+function finish(){
+  $('work').classList.add('hidden');
+  $('done').classList.remove('hidden');
+  $('doneN').textContent = Object.keys(labels).length;
+  const counts = {};
+  Object.values(labels).forEach(v=>counts[v]=(counts[v]||0)+1);
+  const total = Object.values(labels).length || 1;
+  $('tally').innerHTML = CLASSES
+    .filter(c=>counts[c.value])
+    .sort((a,b)=>counts[b.value]-counts[a.value])
+    .map(c=>`<div><span>${c.label}</span><span>${counts[c.value]} · ${(counts[c.value]/total*100).toFixed(1)}%</span></div>`)
+    .join('');
+}
+
+function exportCSV(){
+  const out = rows.map(r=>({
+    gold_id: r.gold_id, clean_text: r.clean_text,
+    human_intent: labels[r.gold_id] || ''
+  }));
+  const blob = new Blob([toCSV(out,['gold_id','clean_text','human_intent'])],
+                        {type:'text/csv'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'annotations.csv';
+  a.click();
+  flash('Exported annotations.csv');
+}
+$('exportMid').onclick = exportCSV;
+$('exportEnd').onclick = exportCSV;
+$('review').onclick = () => { idx = 0; render(); };
+$('back').onclick = () => { if(idx>0){ idx--; save(); render(); } };
+$('toggleOrig').onclick = () => $('orig').classList.toggle('show');
+$('reset').onclick = () => {
+  if(!confirm('Delete all annotations for this file and start again?')) return;
+  localStorage.removeItem(storeKey()); labels={}; idx=0; sessionCount=0;
+  sessionStart=Date.now(); render();
+};
+
+/* ---------- keyboard ---------- */
+document.addEventListener('keydown', e=>{
+  if($('work').classList.contains('hidden')) return;
+  if(e.metaKey||e.ctrlKey||e.altKey) return;
+  const k = e.key.toLowerCase();
+  const c = CLASSES.find(c=>c.key===k);
+  if(c){ e.preventDefault(); choose(c.value); return; }
+  if(k==='r'){ e.preventDefault(); $('orig').classList.toggle('show'); }
+  if(e.key==='ArrowLeft'||k==='backspace'){ e.preventDefault(); if(idx>0){idx--;save();render();} }
+});
+
+window.addEventListener('beforeunload', e => {
+  if(rows.length && Object.keys(labels).length < rows.length){ save(); }
+});
+</script>
+</body>
+</html>
